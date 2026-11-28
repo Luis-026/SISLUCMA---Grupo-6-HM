@@ -186,13 +186,13 @@ async function viewProductDetail(id) {
 
     <div class="detail-header-block">
       <div class="detail-img-box">
-        <iconify-icon icon="lucide:package" width="44" height="44" style="color:#0288d1"></iconify-icon>
+        <iconify-icon icon="lucide:package" width="44" height="44" style="color:var(--primary-blue)"></iconify-icon>
       </div>
       <div>
-        <h2 style="font-size: 20px; font-weight: 700; color: #1e3a5f;">${p.nombre}</h2>
+        <h2 style="font-size: 20px; font-weight: 700; color: var(--text-primary);">${p.nombre}</h2>
         <div class="detail-tags">
           <span style="background: #2d556e; color: #fff; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600;">${p.codigo}</span>
-          <span style="background: #2d556e; color: #fff; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600;">✔ ${p.estado}</span>
+          <span class="badge ${p.estado === 'Activo' ? 'badge-activo' : 'badge-inactivo'}">✔ ${p.estado}</span>
         </div>
         <div style="font-size: 12px; color: #64748b; margin-top: 8px;">
           <strong>Categoría:</strong> ${p.categoria} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Proveedor:</strong> ${p.proveedor}

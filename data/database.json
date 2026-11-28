@@ -13,7 +13,7 @@
       "password_hash": "8ggT1PbqdpZOtH-nVrLPIw:vGDRcgOs8yuWIbNdbLXDM6ATjLlF0wz-DO9vzmjG3RHZMXAIFV2q2SXgaWrcE6ri7txGHL2PBjLkkhcuuvX0tQ",
       "must_change_password": false,
       "preferences": {
-        "theme": "dark",
+        "theme": "light",
         "lowStockAlerts": true,
         "expiringAlerts": true,
         "expiredAlerts": true,

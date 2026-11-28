@@ -143,7 +143,7 @@ async function viewMovimientoDetail(id) {
 
     <div class="modal-section-title">Información del movimiento</div>
     <div class="detail-key-value-list" style="grid-template-columns: 140px 1fr 140px 1fr;">
-      <div class="detail-label">Tipo de movimiento</div><div><span style="background:#76a1c5; color:#fff; padding:3px 10px; border-radius:4px; font-size:11px;">${m.tipo}</span></div>
+      <div class="detail-label">Tipo de movimiento</div><div><span style="background:var(--primary-navy); color:#fff; padding:3px 10px; border-radius:4px; font-size:11px;">${m.tipo}</span></div>
       <div class="detail-label">Cantidad</div><div class="detail-value" style="color: ${m.cantidad > 0 ? '#059669' : '#dc2626'};">${m.cantidad > 0 ? '+' : ''}${m.cantidad}${m.unidad ? ` ${m.unidad}` : ''}</div>
       <div class="detail-label">Fecha y hora</div><div class="detail-value">${formatUserDateTime(m.fecha_hora)}</div>
       <div class="detail-label">Registrado por</div><div class="detail-value">${m.registrado_por}</div>

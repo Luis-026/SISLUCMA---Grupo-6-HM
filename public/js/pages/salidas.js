@@ -154,7 +154,7 @@ async function viewSalidaDetail(id) {
       <div class="detail-label">N° de salida</div><div class="detail-value">${s.numero}</div>
       <div class="detail-label">Fecha de salida</div><div class="detail-value">${formatUserDate(s.fecha)}</div>
       <div class="detail-label">N° de documento</div><div class="detail-value">${s.numero_documento}</div>
-      <div class="detail-label">Tipo de salida</div><div><span style="background:#2d556e; color:#fff; padding:3px 10px; border-radius:4px; font-size:11px;">${s.tipo_salida}</span></div>
+      <div class="detail-label">Tipo de salida</div><div><span style="background:var(--primary-navy); color:#fff; padding:3px 10px; border-radius:4px; font-size:11px;">${s.tipo_salida}</span></div>
       <div class="detail-label">Área/Servicio</div><div class="detail-value">${s.area_servicio}</div>
       <div class="detail-label">Registrado por</div><div class="detail-value">${s.registrado_por}</div>
       <div class="detail-label">Observación</div><div class="detail-value" style="grid-column: span 3;">${s.observacion || '-'}</div>
@@ -319,7 +319,7 @@ async function openNuevaSalidaModal() {
                   <td>${p.cantidad}</td>
                   <td>${p.unidad}</td>
                   <td>${p.ubicacion}</td>
-                  <td><a href="#" style="color:#ef4444;" onclick="event.preventDefault(); removeSalidaItem(${i})">Eliminar</a></td>
+                  <td><a href="#" style="color:var(--danger-solid);" onclick="event.preventDefault(); removeSalidaItem(${i})">Eliminar</a></td>
                 </tr>
               `).join('')}
             </tbody>

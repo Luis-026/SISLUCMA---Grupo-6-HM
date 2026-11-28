@@ -190,7 +190,7 @@ async function viewAlertaDetail(id) {
         <iconify-icon icon="lucide:image" width="36" height="36" style="color:#64748b"></iconify-icon>
       </div>
       <div>
-        <h2 style="font-size: 20px; font-weight: 700; color: #1e3a5f;">${p.nombre}</h2>
+        <h2 style="font-size: 20px; font-weight: 700; color: var(--text-primary);">${p.nombre}</h2>
         <div style="font-size: 12px; color: #64748b;">Código: ${p.codigo}</div>
         <div style="font-size: 12px; color: #64748b;">Categoría: ${p.categoria}</div>
       </div>

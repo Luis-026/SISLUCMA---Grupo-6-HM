@@ -112,7 +112,7 @@ async function renderConfigSubContent(subContainer) {
                 <td>${c.id}</td>
                 <td style="font-weight:600;">${c.nombre}</td>
                 <td>${c.descripcion || '-'}</td>
-                <td><span style="background:#76a1c5; color:#fff; padding:3px 10px; border-radius:4px; font-size:11px;">${c.estado}</span></td>
+                <td><span class="badge ${c.estado === 'Activo' ? 'badge-activo' : 'badge-inactivo'}">${c.estado}</span></td>
                 <td>${formatUserDate(c.fecha_registro)}</td>
                 <td>
                   <div class="action-icons">

@@ -93,10 +93,10 @@ async function renderDashboard(container) {
             <div class="donut-svg-wrapper">
               <svg width="140" height="140" viewBox="0 0 42 42" class="donut">
                 <circle class="donut-hole" cx="21" cy="21" r="15.915" fill="#fff"></circle>
-                <circle class="donut-ring" cx="21" cy="21" r="15.915" fill="transparent" stroke="#e0f2fe" stroke-width="5"></circle>
-                <circle class="donut-segment" cx="21" cy="21" r="15.915" fill="transparent" stroke="#243b53" stroke-width="5" stroke-dasharray="${dispPct} ${100 - dispPct}" stroke-dashoffset="25"></circle>
-                <circle class="donut-segment" cx="21" cy="21" r="15.915" fill="transparent" stroke="#64b5f6" stroke-width="5" stroke-dasharray="${lowPct} ${100 - lowPct}" stroke-dashoffset="${25 - dispPct}"></circle>
-                <circle class="donut-segment" cx="21" cy="21" r="15.915" fill="transparent" stroke="#90caf9" stroke-width="5" stroke-dasharray="${outPct} ${100 - outPct}" stroke-dashoffset="${25 - dispPct - lowPct}"></circle>
+                <circle class="donut-ring" cx="21" cy="21" r="15.915" fill="transparent" stroke="#e2e8f0" stroke-width="5"></circle>
+                <circle class="donut-segment" cx="21" cy="21" r="15.915" fill="transparent" stroke="#10b981" stroke-width="5" stroke-dasharray="${dispPct} ${100 - dispPct}" stroke-dashoffset="25"></circle>
+                <circle class="donut-segment" cx="21" cy="21" r="15.915" fill="transparent" stroke="#f59e0b" stroke-width="5" stroke-dasharray="${lowPct} ${100 - lowPct}" stroke-dashoffset="${25 - dispPct}"></circle>
+                <circle class="donut-segment" cx="21" cy="21" r="15.915" fill="transparent" stroke="#ef4444" stroke-width="5" stroke-dasharray="${outPct} ${100 - outPct}" stroke-dashoffset="${25 - dispPct - lowPct}"></circle>
               </svg>
               <div class="donut-center-text">
                 <div class="donut-number">${total}</div>
@@ -104,9 +104,9 @@ async function renderDashboard(container) {
               </div>
             </div>
             <div class="donut-legend">
-              <div class="legend-item"><span class="legend-dot" style="background: #243b53;"></span> Disponibles (${disp} - ${dispPct}%)</div>
-              <div class="legend-item"><span class="legend-dot" style="background: #64b5f6;"></span> Stock bajo (${bajo} - ${lowPct}%)</div>
-              <div class="legend-item"><span class="legend-dot" style="background: #90caf9;"></span> Agotados (${agot} - ${outPct}%)</div>
+              <div class="legend-item"><span class="legend-dot" style="background: #10b981;"></span> Disponibles (${disp} - ${dispPct}%)</div>
+              <div class="legend-item"><span class="legend-dot" style="background: #f59e0b;"></span> Stock bajo (${bajo} - ${lowPct}%)</div>
+              <div class="legend-item"><span class="legend-dot" style="background: #ef4444;"></span> Agotados (${agot} - ${outPct}%)</div>
             </div>
           </div>
         </div>
@@ -133,7 +133,7 @@ async function renderDashboard(container) {
           </div>
           <div>
             ${prods.map(p => ({ ...p, alerta: getInventoryAlertStatus(p, expiryDays) })).filter(p => p.alerta !== 'Disponible' && isInventoryAlertEnabled(p.alerta)).slice(0, 3).map(p => `
-              <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+              <div class="inventory-alert-item ${['Stock crítico', 'Vencido'].includes(p.alerta) ? 'is-critical' : ''}">
                 <div>
                   <div style="font-weight: 600; color: #1e293b; font-size: 13px;">${p.nombre}</div>
                   <div style="font-size: 12px; color: #64748b;">${p.codigo}</div>

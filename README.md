@@ -15,6 +15,6 @@ Sistema web para gestionar el inventario del Centro de Salud San Luis de Lucma.
 
    npm install
 
-4. Inicia el servidor local
+4. Inicia el servidor local:
 
    npm start

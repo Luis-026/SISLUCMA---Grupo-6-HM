@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SISLUCMA - Sistema de Inventario del Centro de Salud San Luis de Lucma</title>
+  <link rel="stylesheet" href="style.css?v=theme-toggle">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ================= VISTA LOGIN ================= -->
+  <div id="login-view">
+    <div class="login-card">
+      <div class="login-left">
+        <div class="brand-badge">
+          <div class="brand-logo-box">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0288d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M2 12h20"/>
+              <path d="M16 16l4 4"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">SISLUCMA</div>
+            <div style="font-size: 11px; color: #76a1c5;">Centro de Salud San Luis de Lucma</div>
+          </div>
+        </div>
+        <h2>Control de Almacén para un mejor servicio de salud</h2>
+        <p>Gestiona productos de limpieza, materiales de escritorio, mobiliario y otros bienes del centro de salud.</p>
+      </div>
+
+      <div class="login-right">
+        <div class="logo-title">SISLUCMA</div>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="username">Usuario</label>
+            <input type="text" id="username" class="form-control" placeholder="Ingrese su usuario o correo" autocomplete="username" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Contraseña</label>
+            <div class="password-input-wrap">
+              <input type="password" id="password" class="form-control" placeholder="Ingrese su contraseña" autocomplete="current-password" required>
+              <button class="password-toggle" type="button" data-password-toggle="password" aria-controls="password" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña">
+                <iconify-icon icon="lucide:eye" width="18" height="18" aria-hidden="true"></iconify-icon>
+              </button>
+            </div>
+          </div>
+          <div class="login-help">
+            <a href="#" onclick="event.preventDefault(); alert('Contacte al administrador del sistema para restablecer su contraseña.')">¿No puedes ingresar a la plataforma?</a>
+          </div>
+          <div id="login-error" role="alert" style="display:none; color:#b91c1c; font-size:13px; margin-bottom:12px;"></div>
+          <button type="submit" class="btn-primary-dark">Ingresar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LAYOUT PRINCIPAL DE LA APP ================= -->
+  <div id="app-layout" style="display: none;">
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo-icon">
+          <iconify-icon icon="lucide:cross" width="22" height="22" style="color:#0288d1"></iconify-icon>
+        </div>
+        <span>SISLUCMA</span>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li>
+          <a class="sidebar-item active" data-nav="dashboard">
+            <iconify-icon icon="lucide:layout-dashboard"></iconify-icon>
+            Dashboard
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-item" data-nav="inventario">
+            <iconify-icon icon="lucide:warehouse"></iconify-icon>
+            Inventario
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-item" data-nav="productos">
+            <iconify-icon icon="lucide:package"></iconify-icon>
+            Productos
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-item" data-nav="proveedores">
+            <iconify-icon icon="lucide:truck"></iconify-icon>
+            Proveedores
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-item" data-nav="entradas">
+            <iconify-icon icon="lucide:package-plus"></iconify-icon>
+            Entradas
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-item" data-nav="salidas">
+            <iconify-icon icon="lucide:arrow-up-from-line"></iconify-icon>
+            Salidas
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-item" data-nav="movimientos">
+            <iconify-icon icon="lucide:arrow-left-right"></iconify-icon>
+            Movimientos
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-item" data-nav="alertas">
+            <iconify-icon icon="lucide:bell"></iconify-icon>
+            Alertas
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-item" data-nav="usuarios">
+            <iconify-icon icon="lucide:users"></iconify-icon>
+            Usuarios
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-item" data-nav="configuracion">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Configuración
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="btn-logout">
+          <iconify-icon icon="lucide:log-out" width="18" height="18"></iconify-icon>
+          Cerrar Sesión
+        </button>
+      </div>
+    </aside>
+
+    <!-- ÁREA DE CONTENIDO CENTRAL -->
+    <div class="main-wrapper">
+      
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <button class="mobile-toggle-btn" id="mobile-toggle-btn" aria-label="Abrir menú">
+            <iconify-icon icon="lucide:menu" width="22" height="22"></iconify-icon>
+          </button>
+          <div class="topbar-center-title">Sistema de Inventario - Centro de Salud</div>
+        </div>
+        <div class="topbar-user">
+          <div class="user-avatar-circle">
+            <iconify-icon icon="lucide:circle-user-round" width="20" height="20"></iconify-icon>
+          </div>
+          <div class="user-info-text">
+            <div class="user-name">&lt;Usuario&gt;</div>
+            <div class="user-role">Administrador</div>
+          </div>
+          <button class="theme-toggle-btn" id="theme-toggle-btn" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro" aria-pressed="false">
+            <iconify-icon icon="lucide:moon" width="18" height="18" aria-hidden="true"></iconify-icon>
+          </button>
+        </div>
+      </header>
+
+      <!-- CONTENEDOR DINÁMICO DE PÁGINAS -->
+      <main class="page-container" id="content-container">
+        <!-- Renderizado por app.js -->
+      </main>
+
+    </div>
+  </div>
+
+  <!-- ================= MODAL GENÉRICO / CONTENEDOR DE MODALES ================= -->
+  <div class="modal-overlay" id="main-modal-overlay">
+    <div class="modal-card" id="main-modal-card">
+      <!-- Inyectado dinámicamente -->
+    </div>
+  </div>
+
+  <!-- MODAL DE ÉXITO CONFIRMACIÓN -->
+  <div class="modal-overlay" id="success-modal-overlay">
+    <div class="success-modal-card">
+      <div class="success-icon-bubble">
+        <iconify-icon icon="lucide:check" width="34" height="34"></iconify-icon>
+      </div>
+      <div class="success-modal-title" id="success-modal-msg">Operación completada correctamente</div>
+      <button class="btn-primary-dark" id="btn-success-continue">Continuar</button>
+    </div>
+  </div>
+
+  <script src="/vendor/iconify/iconify-icon.min.js"></script>
+  <script src="js/lucide-icons.js"></script>
+  <script src="js/core.js?v=theme-toggle"></script>
+  <script src="js/pages/dashboard.js?v=theme-palette-system-contrast"></script>
+  <script src="js/pages/inventario.js?v=theme-palette-system-contrast"></script>
+  <script src="js/pages/productos.js?v=theme-palette-system-contrast"></script>
+  <script src="js/pages/proveedores.js?v=theme-palette-system-contrast"></script>
+  <script src="js/pages/entradas.js?v=theme-palette-system-contrast"></script>
+  <script src="js/pages/salidas.js?v=theme-palette-system-contrast"></script>
+  <script src="js/pages/movimientos.js?v=theme-palette-system-contrast"></script>
+  <script src="js/pages/alertas.js?v=theme-palette-system-contrast"></script>
+  <script src="js/pages/usuarios.js?v=theme-palette-system-contrast"></script>
+  <script src="js/pages/configuracion.js?v=theme-palette-system-contrast"></script>
+  <script src="js/pages/perfil.js?v=theme-palette-system-contrast"></script>
+</body>
+</html>

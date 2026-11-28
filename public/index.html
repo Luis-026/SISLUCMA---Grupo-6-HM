@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SISLUCMA - Sistema de Inventario del Centro de Salud San Luis de Lucma</title>
-  <link rel="stylesheet" href="style.css?v=inventory-alert-text-contrast">
+  <link rel="stylesheet" href="style.css?v=local-inventory-assistant">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -173,6 +173,44 @@
       </main>
 
     </div>
+
+    <div class="inventory-assistant">
+      <section class="inventory-chat-panel" id="inventory-chat-panel" aria-label="Asistente de inventario" hidden>
+        <header class="inventory-chat-header">
+          <div class="inventory-chat-avatar">
+            <iconify-icon icon="lucide:package-search" width="21" height="21" aria-hidden="true"></iconify-icon>
+          </div>
+          <div class="inventory-chat-heading">
+            <strong>Asistente de inventario</strong>
+            <span>Consultas locales sobre tus existencias</span>
+          </div>
+          <button class="inventory-chat-close" id="inventory-chat-close" type="button" aria-label="Cerrar chat" title="Cerrar chat">
+            <iconify-icon icon="lucide:x" width="20" height="20" aria-hidden="true"></iconify-icon>
+          </button>
+        </header>
+        <div class="inventory-chat-messages" id="inventory-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+          <div class="inventory-chat-message assistant-message-bot" data-welcome="true">
+            <p>¡Hola! Puedo consultar el inventario actual. Pregúntame por stock, vencimientos o movimientos.</p>
+            <time>Asistente</time>
+          </div>
+        </div>
+        <div class="inventory-chat-suggestions" aria-label="Preguntas sugeridas">
+          <button type="button" data-assistant-prompt="¿Qué productos tienen stock crítico?">Stock crítico</button>
+          <button type="button" data-assistant-prompt="¿Qué productos están por vencer?">Por vencer</button>
+          <button type="button" data-assistant-prompt="Muéstrame los últimos movimientos">Movimientos</button>
+        </div>
+        <form class="inventory-chat-form" id="inventory-chat-form">
+          <textarea id="inventory-chat-input" rows="1" maxlength="500" placeholder="Escribe tu pregunta..." aria-label="Escribe tu pregunta" required></textarea>
+          <button class="inventory-chat-send" type="submit" aria-label="Enviar mensaje" title="Enviar mensaje">
+            <iconify-icon icon="lucide:send" width="18" height="18" aria-hidden="true"></iconify-icon>
+          </button>
+        </form>
+        <div class="inventory-chat-footnote">Respuestas basadas en los datos actuales del sistema.</div>
+      </section>
+      <button class="inventory-chat-launcher" id="inventory-chat-launcher" type="button" aria-label="Abrir asistente de inventario" aria-controls="inventory-chat-panel" aria-expanded="false" title="Asistente de inventario">
+        <iconify-icon icon="lucide:bot" width="25" height="25" aria-hidden="true"></iconify-icon>
+      </button>
+    </div>
   </div>
 
   <!-- ================= MODAL GENÉRICO / CONTENEDOR DE MODALES ================= -->
@@ -194,8 +232,9 @@
   </div>
 
   <script src="/vendor/iconify/iconify-icon.min.js"></script>
-  <script src="js/lucide-icons.js"></script>
+  <script src="js/lucide-icons.js?v=assistant-bot-icon"></script>
   <script src="js/core.js?v=theme-toggle"></script>
+  <script src="js/assistant.js?v=local-inventory-assistant"></script>
   <script src="js/pages/dashboard.js?v=inventory-alert-text-contrast"></script>
   <script src="js/pages/inventario.js?v=theme-palette-system-contrast"></script>
   <script src="js/pages/productos.js?v=sislucma-palette-2026"></script>

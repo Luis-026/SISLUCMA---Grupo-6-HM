@@ -586,6 +586,7 @@ function setupLogin() {
       await fetch('/api/auth/logout', { method: 'POST' });
     } finally {
       currentUser = null;
+      if (typeof resetInventoryAssistant === 'function') resetInventoryAssistant();
       applyPreferences(DEFAULT_PREFERENCES);
       document.getElementById('password').value = '';
       appLayout.style.display = 'none';
@@ -606,6 +607,7 @@ function setupLogin() {
 
 function enterApplication(user) {
   currentUser = user;
+  if (typeof resetInventoryAssistant === 'function') resetInventoryAssistant();
   applyPreferences(user.preferences);
   document.querySelector('.user-name').textContent = `${user.nombres} ${user.apellidos}`;
   document.querySelector('.user-role').textContent = user.rol;

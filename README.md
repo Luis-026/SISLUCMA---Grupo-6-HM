@@ -41,6 +41,8 @@ Para registrar una entrada se seleccionan un proveedor activo, la fecha, el tipo
 
 Las listas de Inventario, Productos, Proveedores, Entradas, Salidas, Movimientos, Alertas, Usuarios y catálogos de Configuración muestran 8 registros por página. La paginación presenta el rango visible a la izquierda y los botones numéricos a la derecha. Los filtros se aplican antes de paginar; Entradas permite buscar por documento, proveedor o producto y filtrar por proveedor y rango de fechas.
 
+El asistente de inventario aparece como un botón flotante al iniciar sesión. Responde consultas locales sobre stock crítico o bajo, vencimientos, cantidades de productos y movimientos recientes. Está protegido por la sesión, consulta los datos actuales del sistema y no envía información a servicios externos; es un asistente de consultas por intenciones predefinidas, no un modelo generativo.
+
 Los iconos de interfaz usan Iconify con la colección Lucide servida localmente. Para regenerar el componente y el subconjunto de iconos incluido en el cliente ejecute `npm run build:icons`. Las licencias de Lucide y del web component Iconify Icon se incluyen en `public/licenses/`.
 
 ### 4. Abrir en el navegador

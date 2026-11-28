@@ -6,6 +6,7 @@ const iconNames = [
   'arrow-left-right',
   'arrow-up-from-line',
   'bell',
+  'bot',
   'building',
   'chart-no-axes-column-increasing',
   'check',
@@ -27,18 +28,22 @@ const iconNames = [
   'map',
   'map-pin',
   'menu',
+  'message-circle',
   'package',
   'package-plus',
+  'package-search',
   'pencil',
   'plus',
   'ruler',
   'search',
+  'send',
   'sliders-horizontal',
   'trash',
   'triangle-exclamation-point',
   'truck',
   'users',
-  'warehouse'
+  'warehouse',
+  'x'
 ];
 
 const selectedIcons = {};

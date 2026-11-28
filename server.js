@@ -197,6 +197,147 @@ app.post('/api/auth/change-password', requireAuth, (req, res) => {
 
 app.use('/api', requireAuth);
 
+function normalizeAssistantText(value) {
+  return value.normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function parseAssistantDate(value) {
+  const text = String(value || '').trim();
+  const dayFirst = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  const iso = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!dayFirst && !iso) return null;
+
+  const year = Number(dayFirst ? dayFirst[3] : iso[1]);
+  const month = Number(dayFirst ? dayFirst[2] : iso[2]) - 1;
+  const day = Number(dayFirst ? dayFirst[1] : iso[3]);
+  const date = new Date(year, month, day);
+  return date.getFullYear() === year && date.getMonth() === month && date.getDate() === day
+    ? date
+    : null;
+}
+
+function getAssistantProductStatus(product, expiryDays) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const expiry = parseAssistantDate(product.fecha_vencimiento);
+  if (expiry) {
+    const daysLeft = Math.ceil((expiry.getTime() - today.getTime()) / 86400000);
+    if (daysLeft < 0) return 'Vencido';
+    if (daysLeft <= expiryDays) return 'Próximo a vencer';
+  }
+  if (Number(product.stock_actual) <= 0) return 'Stock crítico';
+  if (Number(product.stock_actual) <= Number(product.stock_minimo)) return 'Stock bajo';
+  return 'Disponible';
+}
+
+function buildInventoryAssistantReply(question) {
+  const db = readDb();
+  const products = db.productos || [];
+  const normalizedQuestion = normalizeAssistantText(question);
+  const parameters = db.parametros_stock || DEFAULT_STOCK_PARAMETERS;
+  const expiryParameter = parameters.find(item =>
+    item.nombre === 'Alerta de vencimiento' && item.estado !== 'Inactivo'
+  );
+  const configuredDays = Number(expiryParameter && expiryParameter.valor);
+  const expiryDays = Number.isFinite(configuredDays) && configuredDays >= 0 ? configuredDays : 30;
+  const productsWithStatus = products.map(product => ({
+    ...product,
+    assistantStatus: getAssistantProductStatus(product, expiryDays)
+  }));
+  const critical = productsWithStatus.filter(product => product.assistantStatus === 'Stock crítico');
+  const lowStock = productsWithStatus.filter(product => product.assistantStatus === 'Stock bajo');
+  const expired = productsWithStatus.filter(product => product.assistantStatus === 'Vencido');
+  const nearExpiry = productsWithStatus.filter(product => product.assistantStatus === 'Próximo a vencer');
+  const formatProducts = list => list.slice(0, 8).map(product =>
+    `• ${product.nombre}: ${product.stock_actual} ${product.unidad || 'unidades'} (mínimo: ${product.stock_minimo})`
+  ).join('\n');
+
+  if (/^(hola|buenos dias|buenas tardes|buenas noches|ayuda|que puedes hacer)[!.? ]*$/.test(normalizedQuestion)) {
+    return 'Puedo consultar el inventario actual. Prueba con: “¿Qué productos tienen stock crítico?”, “¿Qué está por vencer?”, “¿Cuánto stock queda de alcohol?” o “Muéstrame los últimos movimientos”.';
+  }
+
+  if (/\b(movimientos|entradas|salidas|historial)\b/.test(normalizedQuestion)) {
+    const movements = (db.movimientos || []).slice(-5).reverse();
+    if (!movements.length) return 'Todavía no hay movimientos registrados.';
+    return `Estos son los últimos ${movements.length} movimientos registrados:\n${movements.map(movement =>
+      `• ${movement.tipo}: ${movement.producto}, ${movement.cantidad > 0 ? '+' : ''}${movement.cantidad} ${movement.unidad || ''} (${movement.fecha_hora || 'sin fecha'})`
+    ).join('\n')}`;
+  }
+
+  if (/\b(vencid[oa]s?|caducad[oa]s?)\b/.test(normalizedQuestion)) {
+    return expired.length
+      ? `Hay ${expired.length} producto(s) vencido(s):\n${formatProducts(expired)}`
+      : 'No hay productos vencidos registrados.';
+  }
+
+  if (/\b(proxim[oa]s? a vencer|por vencer|vencimiento|caducidad)\b/.test(normalizedQuestion)) {
+    return nearExpiry.length
+      ? `Hay ${nearExpiry.length} producto(s) próximo(s) a vencer dentro de ${expiryDays} días:\n${formatProducts(nearExpiry)}`
+      : `No hay productos próximos a vencer dentro de los próximos ${expiryDays} días.`;
+  }
+
+  if (/\b(stock critico|criticos?|agotad[oa]s?|sin stock)\b/.test(normalizedQuestion)) {
+    return critical.length
+      ? `Hay ${critical.length} producto(s) con stock crítico:\n${formatProducts(critical)}`
+      : 'No hay productos con stock crítico.';
+  }
+
+  if (/\b(stock bajo|bajos?|reponer|reposicion|reabastecer|necesitan compra)\b/.test(normalizedQuestion)) {
+    const needsRestock = [...critical, ...lowStock];
+    return needsRestock.length
+      ? `${needsRestock.length} producto(s) necesitan revisión para reponer:\n${formatProducts(needsRestock)}`
+      : 'No hay productos por debajo de su stock mínimo.';
+  }
+
+  if (/\b(alertas?|inventario en alerta)\b/.test(normalizedQuestion)) {
+    const alerts = productsWithStatus.filter(product => product.assistantStatus !== 'Disponible');
+    return alerts.length
+      ? `Hay ${alerts.length} producto(s) con alertas: ${critical.length} críticos, ${lowStock.length} con stock bajo, ${nearExpiry.length} próximos a vencer y ${expired.length} vencidos.`
+      : 'No hay alertas activas en el inventario.';
+  }
+
+  if (/\b(total|cuantos|cuantas|registrados|catalogo)\b/.test(normalizedQuestion)) {
+    const activeCount = products.filter(product => product.estado === 'Activo').length;
+    return `El inventario tiene ${products.length} producto(s) registrado(s), de los cuales ${activeCount} están activos.`;
+  }
+
+  const matchingProducts = productsWithStatus.filter(product =>
+    normalizeAssistantText(product.nombre).length >= 3 &&
+    normalizedQuestion.includes(normalizeAssistantText(product.nombre))
+  );
+  const productMatches = matchingProducts.length ? matchingProducts : productsWithStatus.filter(product => {
+    const productWords = normalizeAssistantText(product.nombre).split(/\s+/);
+    const questionWords = normalizedQuestion.split(/\s+/).filter(word =>
+      word.length >= 4 && !['stock', 'cuanto', 'cuanta', 'queda', 'tiene', 'tienen', 'producto', 'productos'].includes(word)
+    );
+    return productWords.some(word => word.length >= 4 && questionWords.includes(word));
+  });
+  if (productMatches.length === 1) {
+    const product = productMatches[0];
+    return `${product.nombre}: stock actual ${product.stock_actual} ${product.unidad || 'unidades'}, mínimo ${product.stock_minimo}, estado: ${product.assistantStatus}.`;
+  }
+  if (productMatches.length > 1) {
+    return `Encontré varios productos que coinciden:\n${productMatches.slice(0, 8).map(product =>
+      `• ${product.nombre}: ${product.stock_actual} ${product.unidad || 'unidades'}`
+    ).join('\n')}\nIndica el nombre más específico para ver su estado.`;
+  }
+
+  return 'No encontré esa consulta en mis opciones. Puedo ayudarte con stock crítico o bajo, productos por vencer, cantidades de un producto y últimos movimientos.';
+}
+
+app.post('/api/assistant/message', (req, res) => {
+  const message = req.body && req.body.message;
+  if (typeof message !== 'string' || !message.trim() || message.length > 500) {
+    return res.status(400).json({ error: 'Escribe una pregunta de hasta 500 caracteres.' });
+  }
+  res.json({ answer: buildInventoryAssistantReply(message.trim()) });
+});
+
 app.get('/api/profile', (req, res) => {
   res.json(publicUser(req.user));
 });

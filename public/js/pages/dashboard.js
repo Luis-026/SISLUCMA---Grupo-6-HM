@@ -135,8 +135,8 @@ async function renderDashboard(container) {
             ${prods.map(p => ({ ...p, alerta: getInventoryAlertStatus(p, expiryDays) })).filter(p => p.alerta !== 'Disponible' && isInventoryAlertEnabled(p.alerta)).slice(0, 3).map(p => `
               <div class="inventory-alert-item ${['Stock crítico', 'Vencido'].includes(p.alerta) ? 'is-critical' : ''}">
                 <div>
-                  <div style="font-weight: 600; color: #1e293b; font-size: 13px;">${p.nombre}</div>
-                  <div style="font-size: 12px; color: #64748b;">${p.codigo}</div>
+                  <div class="inventory-alert-name">${p.nombre}</div>
+                  <div class="inventory-alert-code">${p.codigo}</div>
                 </div>
                 <div>
                   <span class="badge ${p.alerta === 'Vencido' ? 'badge-agotado' : p.alerta === 'Stock crítico' ? 'badge-stock-critico' : 'badge-stock-bajo'}">

@@ -2250,6 +2250,22 @@ body,
   background: var(--danger-bg);
 }
 
+.inventory-alert-name {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.inventory-alert-code {
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+:root[data-theme="dark"] .inventory-alert-name,
+:root[data-theme="dark"] .inventory-alert-code {
+  color: #ffffff;
+}
+
 .badge-activo {
   background: var(--success-bg);
   border: 1px solid var(--success-border);
